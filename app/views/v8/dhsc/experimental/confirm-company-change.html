@@ -1,0 +1,56 @@
+{% extends 'layout-dhsc-dev.html' %}
+
+{% set pageName = "Add a Provisional Product" %}
+
+{% block beforeContent %}
+
+{{ backLink({
+  href: "javascript:history.go(-1)",
+  text: 'Back'
+}) }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <span class="nhsuk-caption-l">Add a provisional product</span>
+
+    <h1 class="nhsuk-heading-xl">
+      Confirm company name change
+    </h1>
+
+    <dl class="nhsuk-summary-list">
+
+      <div class="nhsuk-summary-list__row">
+        <dt class="nhsuk-summary-list__key">
+          Previous company name
+        </dt>
+        <dd class="nhsuk-summary-list__value">
+          {{ data.currentCompany }}
+        </dd>
+      </div>
+
+      <div class="nhsuk-summary-list__row">
+        <dt class="nhsuk-summary-list__key">
+          New company name
+        </dt>
+        <dd class="nhsuk-summary-list__value">
+          {{ data.newCompany }}
+        </dd>
+      </div>
+
+    </dl>
+
+
+    {{ button({
+      text: "Confirm new company name",
+      href: "/v8/dhsc/experimental/company-selected?companyName=" + data.newCompany
+    }) }}
+
+  </div>
+</div>
+
+{% endblock %}
