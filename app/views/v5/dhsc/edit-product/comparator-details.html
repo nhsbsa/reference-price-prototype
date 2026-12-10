@@ -1,6 +1,6 @@
 {% extends 'layout-dhsc.html' %}
 
-{% set pageName = "Edit Comparator" %}
+{% set pageName = "Change year and price of comparator product" %}
 
 {% block beforeContent %}
 
@@ -8,15 +8,15 @@
 
 {% block content %}
 <div class="nhsuk-grid-row">
-  <div class="nhsuk-grid-column-two-thirds">
+  <div class="nhsuk-grid-column-full">
 <span class="nhsuk-caption-l">Metabet SR 1000mg tablets (Morningside Healthcare Ltd)(28 tablet - 2 x 14 tablets)</span>
-    <h1>Edit comparator details</h1>
+    <h1>Change year and price of comparator product</h1>
 
     <form method="POST" action="/v5/dhsc/edit-product/comparator-details" id="edit-comparator-form">
       
 
       <label class="nhsuk-label nhsuk-label--s">
-        Comparator name
+        Name of comparator product
       </label>
       <p class="nhsuk-body nhsuk-u-margin-bottom-3" id="comparator-product-display">
       </p>
