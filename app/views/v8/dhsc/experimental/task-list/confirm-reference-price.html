@@ -15,6 +15,7 @@
     <div class="nhsuk-grid-column-two-thirds">
 
         <h1 id="product-name" class="nhsuk-heading-xl">Check your answers</h1>
+        <p class="nhsuk-hint">Check all information is correct before adding this reference price.</p>
 
           {{ summaryList({
             rows: [
@@ -24,6 +25,15 @@
                 },
                 value: {
                   text: "9 November 2025"               
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reference-price-calculation-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "date correct as of"
+                    }
+                  ]
                 }
               },
               {
@@ -32,6 +42,15 @@
                 },
                 value: {
                   text: "List price minus 12.5%"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reference-price-type",
+                      text: "Change",
+                      visuallyHiddenText: "reference price type"
+                    }
+                  ]
                 }
               },
               {
@@ -40,6 +59,15 @@
                 },
                 value: {
                   text: "10 November 2025"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reference-price-start-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "reference price start date"
+                    }
+                  ]
                 }
               },
               {
@@ -48,17 +76,37 @@
                 },
                 value: {
                   text: "9 November 2028"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reference-price-end-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "reference price end date"
+                    }
+                  ]
                 }
               },
               {
+                classes: "nhsuk-summary-list__row--no-border",
                 key: {
                   text: "Interformulation adjustment"
                 },
                 value: {
                     text: "Yes"      
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#adjustments",
+                      text: "Change",
+                      visuallyHiddenText: "adjustment selections"
+                    }
+                  ]
                 }
               },
               {
+                classes: "nhsuk-summary-list__row--no-border",
                 key: {
                   text: "Pack size adjustment"
                 },
@@ -67,6 +115,7 @@
                 }
               },
               {
+                classes: "nhsuk-summary-list__row--no-border",
                 key: {
                   text: "Retrospective adjustment"
                 },
@@ -75,6 +124,7 @@
                 }
               },
               {
+                classes: "nhsuk-summary-list__row--no-border",
                 key: {
                   text: "Prospective adjustment"
                 },
@@ -96,6 +146,15 @@
                 },
                 value: {
                   text: "£6.41"  
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reference-price",
+                      text: "Change",
+                      visuallyHiddenText: "reference price"
+                    }
+                  ]
                 }
               },
               {
@@ -113,6 +172,15 @@
                 value: {
                     text: "No data",
                     classes: "nhsuk-u-secondary-text-colour"             
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/add-reference-price#reasonForChange",
+                      text: "Change",
+                      visuallyHiddenText: "reason for change"
+                    }
+                  ]
                 }
             }
             ]
@@ -133,14 +201,17 @@
           </div>
 
         <style>
-          .nhsuk-summary-list__key, .nhsuk-summary-list__value {
-            padding-top: 16px;
-            padding-bottom: 16px;
-            width: 50%;
+          .nhsuk-summary-list__key, .nhsuk-summary-list__value, .nhsuk-summary-list__actions {
+            padding-top: 12px;
+            padding-bottom: 12px;
           }
 
           .nhsuk-summary-list__key {
-            width: 50%;
+            width: 45%;
+          }
+
+          .nhsuk-summary-list__value {
+            width: 55%;
           }
         </style>
 

@@ -1,0 +1,220 @@
+{% extends 'layout-dhsc-dev.html' %}
+{% set pageName = "Check your answers" %}
+
+{% block beforeContent %}
+
+<!-- {{ backLink({
+    href: 'javascript:history.go(-1)',
+    text: 'Back'
+  }) }} -->
+
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+        <h1 id="product-name" class="nhsuk-heading-xl">Check your answers</h1>
+        <p class="nhsuk-hint">Check all information is correct before adding this reference price.</p>
+
+          {{ summaryList({
+            rows: [
+              {
+                key: {
+                  text: "Date correct as of"
+                },
+                value: {
+                  text: "9 November 2025"               
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#reference-price-calculation-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "date correct as of"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Reference price type"
+                },
+                value: {
+                  text: "Average selling price"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#average-selling-price",
+                      text: "Change",
+                      visuallyHiddenText: "reference price type"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Reference price start date"
+                },
+                value: {
+                  text: "10 November 2025"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#reference-price-start-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "reference price start date"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Reference price end date"
+                },
+                value: {
+                  text: "9 November 2028"
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#reference-price-end-date-day",
+                      text: "Change",
+                      visuallyHiddenText: "reference price end date"
+                    }
+                  ]
+                }
+              },
+              {
+                classes: "nhsuk-summary-list__row--no-border",
+                key: {
+                  text: "Interformulation adjustment"
+                },
+                value: {
+                    text: "Yes"      
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#adjustments",
+                      text: "Change",
+                      visuallyHiddenText: "adjustment selections"
+                    }
+                  ]
+                }
+              },
+              {
+                classes: "nhsuk-summary-list__row--no-border",
+                key: {
+                  text: "Pack size adjustment"
+                },
+                value: {
+                    text: "No"      
+                }
+              },
+              {
+                classes: "nhsuk-summary-list__row--no-border",
+                key: {
+                  text: "Retrospective adjustment"
+                },
+                value: {
+                    text: "Yes"      
+                }
+              },
+              {
+                classes: "nhsuk-summary-list__row--no-border",
+                key: {
+                  text: "Prospective adjustment"
+                },
+                value: {
+                    text: "Yes"      
+                }
+              },
+              {
+                key: {
+                  text: "Strength adjustment"
+                },
+                value: {
+                    text: "Yes"      
+                }
+              },
+              {
+                key: {
+                  text: "Reference price"
+                },
+                value: {
+                  text: "£6.41"  
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#reference-price",
+                      text: "Change",
+                      visuallyHiddenText: "reference price"
+                    }
+                  ]
+                }
+              },
+              {
+                key: {
+                  text: "Comparator flat price"
+                },
+                value: {
+                  text: "No"  
+              }
+              },
+              {
+                key: {
+                  text: "Reason for change"
+                },
+                value: {
+                    text: "No data",
+                    classes: "nhsuk-u-secondary-text-colour"             
+                },
+                actions: {
+                  items: [
+                    {
+                      href: "/v8/dhsc/experimental/task-list/average-selling-price/add-reference-price#reasonForChange",
+                      text: "Change",
+                      visuallyHiddenText: "reason for change"
+                    }
+                  ]
+                }
+            }
+            ]
+          }) }}
+            
+
+          <div class="nhsuk-button-group">
+            {{ button({
+              text: "Save and continue",
+              href: "reference-price-added" 
+            }) }}
+          
+            {{ button({
+              text: "Cancel",
+              classes: "nhsuk-button--secondary",
+              href: 'incomplete-reference-price'
+            }) }}
+          </div>
+
+        <style>
+          .nhsuk-summary-list__key, .nhsuk-summary-list__value, .nhsuk-summary-list__actions {
+            padding-top: 12px;
+            padding-bottom: 12px;
+          }
+
+          .nhsuk-summary-list__key {
+            width: 45%;
+          }
+
+          .nhsuk-summary-list__value {
+            width: 55%;
+          }
+        </style>
+
+    </div>
+</div>
+{% endblock %}
