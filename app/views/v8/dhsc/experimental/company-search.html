@@ -69,12 +69,16 @@
             </p>
           
             {% set previouslyUsedCompanies = [
-              currentCompany,
               'Morningside Healthcare Ltd',
               'Morningside Pharmaceuticals Ltd',
               'Morningside UK Ltd',
               'Morningside Medical Services Ltd',
-              'Morningside Biologics Ltd'
+              'Morningside Biologics Ltd',
+              'Morningside Pharma Ltd',
+              'Morningside Therapeutics Ltd',
+              'Morningside Clinical Research Ltd',
+              'Morningside Holdings Ltd',
+              'Morningside Innovations Ltd'
              ] %}
           
             <table class="nhsuk-table-responsive">
@@ -91,7 +95,6 @@
           
               <tbody class="nhsuk-table__body">
                 {% for company in previouslyUsedCompanies %}
-                {% if loop.first or company != currentCompany %}
               
                 <tr class="nhsuk-table__row">
                   <td class="nhsuk-table__cell">
@@ -100,28 +103,66 @@
               
                   <td class="nhsuk-table__cell">
               
-                    {% if company == currentCompany %}
-              
-                      <strong class="nhsuk-tag nhsuk-tag">
-                        Current <span class="nhsuk-u-visually-hidden">company name</span>
-                      </strong>
-              
-                    {% else %}
-              
                       <a
                         class="nhsuk-button nhsuk-button--secondary nhsuk-button--small nhsuk-u-margin-bottom-1"
                         href="/v8/dhsc/experimental/confirm-company-change?currentCompany={{ currentCompany | urlencode }}&newCompany={{ company | urlencode }}">
                         Select
                       </a>
               
-                    {% endif %}
-              
                   </td>
                 </tr>
-                {% endif %}
                 {% endfor %}
               </tbody>
             </table>
+
+            {% from "pagination/macro.njk" import pagination %}
+
+              {{ pagination({
+                previous: {
+                  href: "#"
+                },
+                next: {
+                  href: "#"
+                },
+                items: [
+                  {
+                    number: 1,
+                    href: "#"
+                  },
+                  {
+                    ellipsis: true
+                  },
+                  {
+                    number: 8,
+                    href: "#"
+                  },
+                  {
+                    number: 9,
+                    href: "#"
+                  },
+                  {
+                    number: 10,
+                    href: "#",
+                    current: true
+                  },
+                  {
+                    number: 11,
+                    href: "#"
+                  },
+                  {
+                    number: 12,
+                    href: "#"
+                  },
+                  {
+                    ellipsis: true
+                  },
+                  {
+                    number: 42,
+                    href: "#"
+                  }
+                ]
+              }) }}
+
           
           </div>
 
