@@ -41,13 +41,13 @@
           Change company name
         </h1>
 
-        <p class="nhsuk-body">Select a company name from the list or search for a new company name.</p>
-
-        <!-- <br>
-
         {% set currentCompany = data.currentCompany or data.companyName or 'AAH Medical' %}
     
-        <p>Current company name: <strong>{{ currentCompany }}</strong></p> -->
+        <p>Current company name: <strong>{{ currentCompany }}</strong></p>
+
+        <br>
+
+        <p class="nhsuk-hint">Select a company name from the list or search for a new company name.</p>
 
         <br>
 
@@ -135,7 +135,7 @@
               <input class="nhsuk-input nhsuk-u-margin-bottom-3" id="company-search" name="companySearch" type="text">
               <div class="nhsuk-button-group">
               <button id="search-btn" class="nhsuk-button" data-module="nhsuk-button" type="button">
-                Find company
+                Search
               </button>
               <button id="reset-btn" class="nhsuk-button nhsuk-button--secondary" type="button">
                 Reset
@@ -151,12 +151,12 @@
     
     
             <div id="search-results" hidden>
-            
+            <hr>
                 <h2 class="nhsuk-heading-m">
-                  157 companies found
+                  Search results
                 </h2>
             
-              <p class="nhsuk-body nhsuk-u-margin-bottom-5">Searched all companies with the word "Morningside" in the name</p>
+              <p class="nhsuk-body nhsuk-u-margin-bottom-5">157 company names containing 'Morningside'.</p>
             
             
                 <p class="nhsuk-hint nhsuk-u-margin-bottom-2">
