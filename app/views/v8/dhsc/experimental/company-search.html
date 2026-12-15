@@ -34,43 +34,259 @@
 <!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
 {% block content %}
 <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
 
       <span class="nhsuk-caption-l">Add a provisional product</span>
         <h1 class="nhsuk-heading-xl" id="pageHeading">
           Change company name
-          
         </h1>
 
-        <h2 class="nhsuk-heading-m">Search for a company</h2>
+        <p class="nhsuk-body">Select a company name from the list or search for a new company name.</p>
+
+        <!-- <br>
+
+        {% set currentCompany = data.currentCompany or data.companyName or 'AAH Medical' %}
+    
+        <p>Current company name: <strong>{{ currentCompany }}</strong></p> -->
+
+        <br>
+
+        <div class="nhsuk-tabs" data-module="nhsuk-tabs">
+          <ul class="nhsuk-tabs__list">
+            <li class="nhsuk-tabs__list-item nhsuk-tabs__list-item--selected">
+              <a class="nhsuk-tabs__tab" href="#previously-used">Previously used</a>
+            </li>
+            <li class="nhsuk-tabs__list-item">
+              <a class="nhsuk-tabs__tab" href="#search-company">New search</a>
+            </li>
+          </ul>
+          <div class="nhsuk-tabs__panel" id="previously-used">
+
+            <h2 class="nhsuk-heading-m">Previously used company names</h2>
+          
+            <p class="nhsuk-hint nhsuk-u-margin-bottom-4">
+              Select a company name from the list.
+            </p>
+          
+            {% set previouslyUsedCompanies = [
+              currentCompany,
+              'Morningside Healthcare Ltd',
+              'Morningside Pharmaceuticals Ltd',
+              'Morningside UK Ltd',
+              'Morningside Medical Services Ltd',
+              'Morningside Biologics Ltd'
+             ] %}
+          
+            <table class="nhsuk-table-responsive">
+              <thead class="nhsuk-table__head">
+                <tr class="nhsuk-table__row">
+                  <th class="nhsuk-table__header" scope="col">
+                    Company name
+                  </th>
+                  <th class="nhsuk-table__header" scope="col">
+                    Action
+                  </th>
+                </tr>
+              </thead>
+          
+              <tbody class="nhsuk-table__body">
+                {% for company in previouslyUsedCompanies %}
+                {% if loop.first or company != currentCompany %}
+              
+                <tr class="nhsuk-table__row">
+                  <td class="nhsuk-table__cell">
+                    <p class="nhsuk-body">{{ company }}</p>
+                  </td>
+              
+                  <td class="nhsuk-table__cell">
+              
+                    {% if company == currentCompany %}
+              
+                      <strong class="nhsuk-tag nhsuk-tag">
+                        Current <span class="nhsuk-u-visually-hidden">company name</span>
+                      </strong>
+              
+                    {% else %}
+              
+                      <a
+                        class="nhsuk-button nhsuk-button--secondary nhsuk-button--small nhsuk-u-margin-bottom-1"
+                        href="/v8/dhsc/experimental/confirm-company-change?currentCompany={{ currentCompany | urlencode }}&newCompany={{ company | urlencode }}">
+                        Select
+                      </a>
+              
+                    {% endif %}
+              
+                  </td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+              </tbody>
+            </table>
+          
+          </div>
+
+          <div class="nhsuk-tabs__panel nhsuk-tabs__panel--hidden" id="search-company">
+            <h2 class="nhsuk-heading-m">Search for a company</h2>    
+    
+            <div class="nhsuk-form-group">
+              <label class="nhsuk-label" for="company-name">
+                Company name
+              </label>
+              <input class="nhsuk-input nhsuk-u-margin-bottom-3" id="company-search" name="companySearch" type="text">
+              <div class="nhsuk-button-group">
+              <button id="search-btn" class="nhsuk-button" data-module="nhsuk-button" type="button">
+                Find company
+              </button>
+              <button id="reset-btn" class="nhsuk-button nhsuk-button--secondary" type="button">
+                Reset
+              </button>
+              <!-- {{ button({
+                text: "Cancel",
+                classes: "nhsuk-button--secondary",
+                href: '/v5/dhsc/provisional/index?deleted=false'
+              }) }} -->
+              </div>
+            </div>
+    
+    
+    
+            <div id="search-results" hidden>
+            
+                <h2 class="nhsuk-heading-m">
+                  157 companies found
+                </h2>
+            
+              <p class="nhsuk-body nhsuk-u-margin-bottom-5">Searched all companies with the word "Morningside" in the name</p>
+            
+            
+                <p class="nhsuk-hint nhsuk-u-margin-bottom-2">
+                  Select a company name. If you cannot find it in the list, enter it manually by selecting Add company name at the bottom of the page.
+                </p>
+            
+            
+            {% set companies = [
+              'Morningside Healthcare Ltd',
+              'Morningside Pharmaceuticals Ltd',
+              'Morningside UK Ltd',
+              'Morningside Medical Services Ltd',
+              'Morningside Biologics Ltd',
+              'Morningside Pharma Holdings Ltd',
+              'Morningside Therapeutics Ltd',
+              'Morningside Healthcare UK Ltd',
+              'Morningside Medical Products Ltd',
+              'Morningside Clinical Research Ltd',
+              'Morningstar Medical Ltd',
+              'Morningview Pharmaceuticals Ltd',
+              'Mornington Healthcare Ltd',
+              'Morningwell Therapeutics Ltd',
+              'Morning Labs Ltd'
+            ] %}
+            
+            <table class="nhsuk-table-responsive">
+              <thead class="nhsuk-table__head">
+                <tr class="nhsuk-table__row">
+                  <th class="nhsuk-table__header" scope="col">Company name</th>
+                  <th class="nhsuk-table__header" scope="col">Action</th>
+                </tr>
+              </thead>
+            
+              <tbody class="nhsuk-table__body">
+                {% for company in companies %}
+                  {% if company != currentCompany %}
+                  <tr class="nhsuk-table__row">
+                    <td class="nhsuk-table__cell">
+                      <p class="nhsuk-body">{{ company }}</p>
+                    </td>
+                    <td class="nhsuk-table__cell">
+                    <a
+                      class="nhsuk-button nhsuk-button--secondary nhsuk-button--small nhsuk-u-margin-bottom-1"
+                      href="/v8/dhsc/experimental/confirm-company-change?currentCompany={{ currentCompany }}&newCompany={{ company }}">
+                      Select
+                    </a>
+                    </td>
+                  </tr>
+                  {% endif %}
+                {% endfor %}
+              </tbody>
+            </table>
+            
+            
+                  {{ pagination({
+                    next: {
+                      href: "#"
+                    },
+                    items: [
+                      {
+                        number: 1,
+                        href: "#",
+                        current: true
+                      },
+                      {
+                        number: 2,
+                        href: "#"
+                      },
+                      {
+                        number: 3,
+                        href: "#"
+                      },
+                      {
+                        ellipsis: true
+                      },
+                      {
+                        number: 8,
+                        href: "#"
+                      },
+                      {
+                        number: 9,
+                        href: "#"
+                      },
+                      {
+                        number: 10,
+                        href: "#"
+                      }
+                    ]
+                  }) }}
+            
+                  <hr>
+            
+            
+              <p class="nhsuk-heading-s nhsuk-u-margin-top-5">Manually enter company name if you cannot find it in the list.</p>
+              
+              {{ button({
+                text: "Add company name",
+                classes: "nhsuk-button--secondary",
+                href: "/v5/dhsc/provisional/add/index?manualCompany=true&companyName="
+              }) }}
+            
+            </div>
+          </div>
+        </div>
+        
+
+        <!-- <h2 class="nhsuk-heading-m">Search for a company</h2>
 
         {% set currentCompany = data.currentCompany or data.companyName or 'AAH Medical' %}
 
         <p>Current company name: <strong>{{ currentCompany }}</strong></p>        
 
-<div class="nhsuk-form-group">
-  <label class="nhsuk-label" for="company-name">
-    Company name
-  </label>
-  <input class="nhsuk-input nhsuk-u-margin-bottom-3" id="company-search" name="companySearch" type="text">
-  <div class="nhsuk-button-group">
-  <button id="search-btn" class="nhsuk-button" data-module="nhsuk-button" type="button">
-    Find company
-  </button>
-  <button id="reset-btn" class="nhsuk-button nhsuk-button--secondary" type="button">
-    Reset
-  </button>
-  <!-- {{ button({
-    text: "Cancel",
-    classes: "nhsuk-button--secondary",
-    href: '/v5/dhsc/provisional/index?deleted=false'
-  }) }} -->
-  </div>
-</div>
+        <div class="nhsuk-form-group">
+          <label class="nhsuk-label" for="company-name">
+            Company name
+          </label>
+          <input class="nhsuk-input nhsuk-u-margin-bottom-3" id="company-search" name="companySearch" type="text">
+          <div class="nhsuk-button-group">
+          <button id="search-btn" class="nhsuk-button" data-module="nhsuk-button" type="button">
+            Find company
+          </button>
+          <button id="reset-btn" class="nhsuk-button nhsuk-button--secondary" type="button">
+            Reset
+          </button>
+          </div>
+        </div> -->
 
 
 
-<div id="search-results" hidden>
+<!-- <div id="search-results" hidden>
 
     <h2 class="nhsuk-heading-m">
       157 companies found
@@ -178,7 +394,7 @@
     href: "/v5/dhsc/provisional/add/index?manualCompany=true&companyName="
   }) }}
 
-</div>
+</div> -->
 
   </div>
 </div>

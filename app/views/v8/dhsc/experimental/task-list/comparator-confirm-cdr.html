@@ -17,7 +17,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Select price of comparator product" %}
+{% set pageName = "Select year and price of comparator product" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -37,7 +37,7 @@
     <div class="nhsuk-grid-column-full">
         <span class="nhsuk-caption-l">Metabet SR 1000mg tablets (Morningside Healthcare Ltd)(28 tablet - 2 x 14
             tablets)</span>
-        <h1>Select price of comparator product</h1>
+        <h1>Select year and price of comparator product</h1>
 
         <label class="nhsuk-label nhsuk-label--s nhsuk-u-font-size-22">
           Name of comparator product
@@ -52,6 +52,7 @@
           <thead class="nhsuk-table__head" role="rowgroup">
             <tr role="row">
               <th scope="col" class="nhsuk-table__header" role="columnheader"><span class="nhsuk-u-visually-hidden">Select</span></th>
+              <th scope="col" class="nhsuk-table__header" role="columnheader">Year</th>
               <th scope="col" class="nhsuk-table__header" role="columnheader">CDR list price</th>
               <th scope="col" class="nhsuk-table__header" role="columnheader">Start date</th>
               <th scope="col" class="nhsuk-table__header" role="columnheader">End date</th>
@@ -67,6 +68,10 @@
                     <label class="nhsuk-label nhsuk-radios__label" for="filter"><span class="nhsuk-u-visually-hidden">Select</span></label>
                   </div>
                 </div>         
+              </td>
+              <td class="nhsuk-table__cell" role="cell">
+                <span class="nhsuk-table-responsive__heading" aria-hidden="true">Year</span>
+                2025
               </td>
               <td class="nhsuk-table__cell" role="cell">
                 <span class="nhsuk-table-responsive__heading" aria-hidden="true">Comparator list price</span>
@@ -91,16 +96,20 @@
                 </div>         
               </td>
               <td class="nhsuk-table__cell" role="cell">
+                <span class="nhsuk-table-responsive__heading" aria-hidden="true">Year</span>
+                2024
+              </td>
+              <td class="nhsuk-table__cell" role="cell">
                 <span class="nhsuk-table-responsive__heading" aria-hidden="true">Comparator list price</span>
-                £6.40
+                £6.44
               </td>
               <td class="nhsuk-table__cell" role="cell">
                 <span class="nhsuk-table-responsive__heading" aria-hidden="true">Start date</span>
-                1 January 2024
+                15 April 2024
               </td>
               <td class="nhsuk-table__cell" role="cell">
                 <span class="nhsuk-table-responsive__heading" aria-hidden="true">End date</span>
-                31 December 2031
+                14 April 2032
               </td>
               </tr>
               <tr class="nhsuk-table__row" role="row" data-comparator-id="3">
@@ -111,6 +120,36 @@
                       <label class="nhsuk-label nhsuk-radios__label" for="filter"><span class="nhsuk-u-visually-hidden">Select</span></label>
                     </div>
                   </div>         
+                </td>
+                <td class="nhsuk-table__cell" role="cell">
+                  <span class="nhsuk-table-responsive__heading" aria-hidden="true">Year</span>
+                  2024
+                </td>
+                <td class="nhsuk-table__cell" role="cell">
+                  <span class="nhsuk-table-responsive__heading" aria-hidden="true">Comparator list price</span>
+                  £6.40
+                </td>
+                <td class="nhsuk-table__cell" role="cell">
+                  <span class="nhsuk-table-responsive__heading" aria-hidden="true">Start date</span>
+                  1 January 2024
+                </td>
+                <td class="nhsuk-table__cell" role="cell">
+                  <span class="nhsuk-table-responsive__heading" aria-hidden="true">End date</span>
+                  31 December 2031
+                </td>
+              </tr>
+              <tr class="nhsuk-table__row" role="row" data-comparator-id="4">
+                <td class="nhsuk-table__cell" role="cell">
+                  <div class="nhsuk-radios nhsuk-radios--small" data-module="nhsuk-radios">
+                    <div class="nhsuk-radios__item">
+                      <input class="nhsuk-radios__input" id="filter" name="filter" type="radio" value="monthly">
+                      <label class="nhsuk-label nhsuk-radios__label" for="filter"><span class="nhsuk-u-visually-hidden">Select</span></label>
+                    </div>
+                  </div>         
+                </td>
+                <td class="nhsuk-table__cell" role="cell">
+                  <span class="nhsuk-table-responsive__heading" aria-hidden="true">Year</span>
+                  2023
                 </td>
                 <td class="nhsuk-table__cell" role="cell">
                   <span class="nhsuk-table-responsive__heading" aria-hidden="true">Comparator list price</span>
