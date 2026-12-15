@@ -1177,8 +1177,20 @@
                     <p class="nhsuk-heading-xs">This reference price has the minimum number of 1 comparator product. To remove this comparator product, first add a new one.</p>
                   </div>
                   
+                  <div class="heading-with-actions" id="comparator-info">
+
                         <h3 class="nhsuk-heading-m">Comparator products used </h3>
-                                              
+                        <!-- to calculate reference price for period: 01/10/2024 - 1 February 2036 -->
+                        <div style="text-align: right; margin-top: 16px;">
+                            <a class="nhsuk-link--no-visited-state nhsuk-link"   
+                            href="#"
+                            onclick="
+                            sessionStorage.setItem(
+                                'referencePricePeriod',
+                                '15 October 2025 to 14 October 2028'
+                            )">Add a new comparator</a>
+                        </div>
+                    </div>                                              
 
                             <table class="nhsuk-table-responsive" role="table">
                                 <thead class="nhsuk-table__head" role="rowgroup">
